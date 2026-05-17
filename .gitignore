@@ -1,0 +1,43 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C# / Visual Studio
+.vs/
+.vscode/
+*.sln.docstates
+*.user
+*.userosscache
+*.sln.DotSettings
+bin/
+obj/
+Debug/
+Release/
+*.o
+*.so
+*.dylib
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Application specific
+config.json
+/config/
+/temp/
+/cache/
+
+# Build artifacts
+build/
+dist/
+*.exe
+*.msi
+*.dll
