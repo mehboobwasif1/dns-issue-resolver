@@ -13,12 +13,16 @@
     <RepositoryUrl>https://github.com/mehboobwasif1/dns-issue-resolver</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <License>MIT</License>
-    <StartupObject>DnsIssueResolver.App</StartupObject>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+  </ItemGroup>
+
+  <!-- Exclude Program.cs so WPF can generate its own entry point from App.xaml -->
+  <ItemGroup>
+    <Compile Remove="Program.cs" />
   </ItemGroup>
 
 </Project>
