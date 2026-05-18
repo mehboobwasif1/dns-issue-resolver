@@ -9,8 +9,9 @@
     <Version>1.0.0</Version>
     <Authors>Mehboob Wasif</Authors>
     <Description>A comprehensive Windows desktop application for diagnosing and resolving DNS-related issues</Description>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <WarningsAsErrors></WarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>
