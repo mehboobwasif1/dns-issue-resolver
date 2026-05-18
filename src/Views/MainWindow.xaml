@@ -29,7 +29,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- Input Section -->
-                    <StackPanel Grid.Row="0" Background="#ECF0F1" Padding="15" CornerRadius="5">
+                    <StackPanel Grid.Row="0" Background="#ECF0F1" Padding="15">
                         <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -39,7 +39,7 @@
 
                             <StackPanel Grid.Column="0" Margin="0,0,10,0">
                                 <TextBlock Text="Domain Name" FontWeight="Bold" Margin="0,0,0,5"/>
-                                <TextBox Name="DomainTextBox" Padding="10" Height="35" PlaceholderText="Enter domain (e.g., example.com)" Foreground="Black"/>
+                                <TextBox Name="DomainTextBox" Padding="10" Height="35" Foreground="Black"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" Margin="10,0,10,0">
@@ -90,7 +90,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- Input Section -->
-                    <StackPanel Grid.Row="0" Background="#ECF0F1" Padding="15" CornerRadius="5">
+                    <StackPanel Grid.Row="0" Background="#ECF0F1" Padding="15">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
