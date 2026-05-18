@@ -9,31 +9,17 @@ using DnsIssueResolver.Models;
 
 namespace DnsIssueResolver.Services
 {
-    /// <summary>
-    /// Service for resolving DNS queries.
-    /// </summary>
     public class DnsResolver
     {
         private readonly int _timeout;
         private readonly string _dnsServer;
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DnsResolver"/> class.
-        /// </summary>
-        /// <param name="timeout">Query timeout in milliseconds (default: 5000).</param>
-        /// <param name="dnsServer">DNS server to use (default: system default).</param>
         public DnsResolver(int timeout = 5000, string dnsServer = null)
         {
             _timeout = timeout;
             _dnsServer = dnsServer;
         }
 
-        /// <summary>
-        /// Resolves a DNS query asynchronously.
-        /// </summary>
-        /// <param name="domainName">The domain name to resolve.</param>
-        /// <param name="recordType">The record type to query.</param>
-        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task<DnsQueryResult> ResolveAsync(string domainName, RecordType recordType = RecordType.A)
         {
             if (string.IsNullOrWhiteSpace(domainName))
@@ -41,7 +27,6 @@ namespace DnsIssueResolver.Services
 
             var query = new DnsQuery(domainName, recordType, _dnsServer, _timeout);
             var result = new DnsQueryResult { Query = query };
-
             var stopwatch = Stopwatch.StartNew();
 
             try
@@ -63,9 +48,6 @@ namespace DnsIssueResolver.Services
             return result;
         }
 
-        /// <summary>
-        /// Performs the actual DNS lookup.
-        /// </summary>
         private async Task<List<DnsRecord>> PerformDnsLookupAsync(string domainName, RecordType recordType)
         {
             var records = new List<DnsRecord>();
@@ -91,14 +73,22 @@ namespace DnsIssueResolver.Services
                         break;
 
                     case RecordType.CNAME:
-                        if (!string.IsNullOrEmpty(hostEntry.CanonicalName) && hostEntry.CanonicalName != domainName)
+                        // IPHostEntry.HostName holds the canonical name returned by the DNS server
+                        var canonical = hostEntry.HostName;
+                        if (!string.IsNullOrEmpty(canonical) && !canonical.Equals(domainName, StringComparison.OrdinalIgnoreCase))
                         {
-                            records.Add(CreateDnsRecord(domainName, RecordType.CNAME, hostEntry.CanonicalName, stopwatch.ElapsedMilliseconds));
+                            records.Add(CreateDnsRecord(domainName, RecordType.CNAME, canonical, stopwatch.ElapsedMilliseconds));
+                        }
+                        else
+                        {
+                            // No distinct CNAME — return A records as fallback
+                            records.AddRange(hostEntry.AddressList
+                                .Where(a => a.AddressFamily == AddressFamily.InterNetwork)
+                                .Select(a => CreateDnsRecord(domainName, RecordType.CNAME, a.ToString(), stopwatch.ElapsedMilliseconds)));
                         }
                         break;
 
                     default:
-                        // For other record types, return A records as fallback
                         records.AddRange(hostEntry.AddressList
                             .Where(a => a.AddressFamily == AddressFamily.InterNetwork)
                             .Select(a => CreateDnsRecord(domainName, recordType, a.ToString(), stopwatch.ElapsedMilliseconds)));
@@ -106,9 +96,7 @@ namespace DnsIssueResolver.Services
                 }
 
                 if (records.Count == 0)
-                {
                     throw new Exception($"No {recordType} records found for {domainName}");
-                }
             }
             catch (Exception ex)
             {
@@ -118,9 +106,6 @@ namespace DnsIssueResolver.Services
             return records;
         }
 
-        /// <summary>
-        /// Creates a DNS record object.
-        /// </summary>
         private DnsRecord CreateDnsRecord(string domain, RecordType type, string value, long responseTime)
         {
             return new DnsRecord
@@ -128,7 +113,7 @@ namespace DnsIssueResolver.Services
                 Domain = domain,
                 Type = type,
                 Value = value,
-                Ttl = 3600, // Default TTL
+                Ttl = 3600,
                 DnsServer = _dnsServer ?? "System Default",
                 ResponseTime = responseTime,
                 QueryTime = DateTime.UtcNow,
@@ -136,18 +121,11 @@ namespace DnsIssueResolver.Services
             };
         }
 
-        /// <summary>
-        /// Resolves multiple record types for a domain.
-        /// </summary>
         public async Task<Dictionary<RecordType, DnsQueryResult>> ResolveMultipleAsync(string domainName, params RecordType[] recordTypes)
         {
             var results = new Dictionary<RecordType, DnsQueryResult>();
-
             foreach (var recordType in recordTypes)
-            {
                 results[recordType] = await ResolveAsync(domainName, recordType);
-            }
-
             return results;
         }
     }

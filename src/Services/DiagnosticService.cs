@@ -147,9 +147,9 @@ namespace DnsIssueResolver.Services
 
             try
             {
-                using (var client = new WebClient())
+                using (var client = new System.Net.Http.HttpClient())
                 {
-                    client.DownloadString("https://www.google.com");
+                    client.GetStringAsync("https://www.google.com").GetAwaiter().GetResult();
                 }
 
                 stopwatch.Stop();
