@@ -16,17 +16,6 @@
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
   </ItemGroup>
 
-  <!-- Explicitly include all source files -->
-  <ItemGroup>
-    <Compile Include="Program.cs" />
-    <Compile Include="src\App.xaml.cs" />
-    <Compile Include="src\Models\*.cs" />
-    <Compile Include="src\Services\DiagnosticService.cs" />
-    <Compile Include="src\Services\DnsResolver.cs" />
-    <Compile Include="src\Services\DnsValidator.cs" />
-    <Compile Include="src\Views\MainWindow.xaml.cs" />
-  </ItemGroup>
-
   <!-- XAML files -->
   <ItemGroup>
     <ApplicationDefinition Include="src\App.xaml">
