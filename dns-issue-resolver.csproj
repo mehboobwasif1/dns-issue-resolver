@@ -10,22 +10,25 @@
     <Authors>Mehboob Wasif</Authors>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
   </ItemGroup>
 
-  <!-- XAML files -->
+  <!-- Explicitly include only CS files; let SDK auto-discover XAML -->
   <ItemGroup>
-    <ApplicationDefinition Include="src\App.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </ApplicationDefinition>
-    <Page Include="src\Views\MainWindow.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
+    <Compile Include="Program.cs" />
+    <Compile Include="src\App.xaml.cs" />
+    <Compile Include="src\Models\DiagnosticResult.cs" />
+    <Compile Include="src\Models\DnsQuery.cs" />
+    <Compile Include="src\Models\DnsRecord.cs" />
+    <Compile Include="src\Services\DiagnosticService.cs" />
+    <Compile Include="src\Services\DnsResolver.cs" />
+    <Compile Include="src\Services\DnsValidator.cs" />
+    <Compile Include="src\Views\MainWindow.xaml.cs" />
   </ItemGroup>
 
 </Project>
